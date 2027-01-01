@@ -19,7 +19,7 @@ class Settings(BaseSettings):
     JWT_ALGORITHM: str = "HS256"
     ACCESS_TOKEN_EXPIRE_MINUTES: int = 60
 
-    PDF_PATH: str = "data/raw/The_IT_Support_Handbook.pdf"
+    PDF_PATH: str = "data/raw/data.pdf"
     CHROMA_PERSIST_DIR: str = "data/chroma_db"
     CHROMA_COLLECTION_NAME: str = "it_support_handbook"
     EMBEDDING_MODEL_NAME: str = "BAAI/bge-small-en-v1.5"
