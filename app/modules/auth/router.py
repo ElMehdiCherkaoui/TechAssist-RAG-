@@ -23,6 +23,7 @@ def register(payload: UserRegisterRequest, db: Session = Depends(get_db)):
 def login(payload: UserLoginRequest, db: Session = Depends(get_db)):
     return AuthService(db).login(payload)
 
-@router.get("/me", response_model=UserResponse,status_code=status.HTTP_200_OK)
-def read_me(current_user: User = Depends(get_current_active_user)):
+@router.get("/me", response_model=UserResponse, status_code=status.HTTP_200_OK)
+def get_current_user(current_user: User = Depends(get_current_active_user)):
     return current_user
+
