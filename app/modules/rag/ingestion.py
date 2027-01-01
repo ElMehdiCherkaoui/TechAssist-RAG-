@@ -1,4 +1,5 @@
 import re
+import unicodedata
 from pathlib import Path
 from langchain_core.documents import Document
 from langchain_text_splitters import RecursiveCharacterTextSplitter
@@ -9,6 +10,10 @@ from app.core.exceptions import DocumentIngestionError
 
 
 def clean_text(text: str):
+    text = unicodedata.normalize("NFKC", text)
+    text = text.replace("\u00a0", " ").replace("\u00ad", "")
+    text = re.sub(r"[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]", "", text)
+    text = text.replace("\r\n", "\n").replace("\r", "\n")
     text = re.sub(r"(\w+)-\s*\n\s*(\w+)", r"\1\2", text)  
     text = re.sub(r"[ \t]+", " ", text)                 
     text = re.sub(r"\n{3,}", "\n\n", text)              
