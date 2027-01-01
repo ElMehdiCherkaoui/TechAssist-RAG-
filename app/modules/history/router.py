@@ -12,8 +12,13 @@ from app.modules.history.schemas import (
     QueryResponse,
 )
 from app.modules.history.service import HistoryService
+from app.modules.rag.service import RAGService
 
 router = APIRouter(tags=["Queries & History"])
+
+
+def get_rag_service():
+    return RAGService()
 
 
 @router.post("/query", response_model=QueryResponse)
@@ -21,8 +26,11 @@ def ask_assistant(
     payload: QueryCreateRequest,
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_active_user),
+    rag_service: RAGService = Depends(get_rag_service),
 ):
-    return HistoryService(db).ask_and_record(userid=current_user.id, question=payload.question)
+    return HistoryService(db, rag_service).ask_and_record(
+        userid=current_user.id, question=payload.question
+    )
 
 
 @router.get("/history", response_model=PaginatedHistoryResponse)
