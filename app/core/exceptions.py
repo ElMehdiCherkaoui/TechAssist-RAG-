@@ -24,7 +24,6 @@ class AuthenticationError(AppException):
             error_code="AUTHENTICATION_ERROR",
         )
 
-
 class InactiveUserError(AppException):
     def __init__(self, detail: str = "Inactive user account"):
         super().__init__(
