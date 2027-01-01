@@ -24,5 +24,5 @@ app.include_router(history_router)
 
 
 @app.on_event("startup")
-def on_startup() -> None:
+def on_startup():
     Base.metadata.create_all(bind=engine)
